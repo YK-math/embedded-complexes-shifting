@@ -1,0 +1,124 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Algebraic shifting of complexes embedded in a sphere"
+  description: >-
+    Let K be a finite simplicial complex on N vertices whose geometric realization embeds
+    topologically in the sphere S^(D-1). The formalization proves that, in characteristic zero, the
+    symmetric and the exterior algebraic shifting of K are contained in the shifting of the boundary
+    complex of the cyclic D-polytope with N vertices, as conjectured by Kalai and Sarkaria. It also
+    proves the Lefschetz property behind this: in characteristic two, for the quotient A of the face
+    ring of K by D linear forms with Vandermonde coefficients and the next such form l, the map
+    l^(2s-D) from A_(D-s) to A_s is surjective for D/2 < s <= D. The embedding is not assumed to be
+    piecewise linear.
+  authors:
+    - name: "Yoshitsugu Kojima"
+      github: "YK-math"
+      orcid: "0009-0001-7629-4055"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Yoshitsugu Kojima"
+
+classification:
+  arxiv: [math.CO, math.AC, math.AT]
+  msc2020: [05E45, 13F55, 57Q35, 52B05]
+
+sources:
+  - title: "Bipartite rigidity"
+    authors:
+      - "Gil Kalai"
+      - "Eran Nevo"
+      - "Isabella Novik"
+    id: "arXiv:1312.0209"
+    type: paper
+    location: "https://arxiv.org/abs/1312.0209"
+    relationship: independently-proves
+    note: >-
+      EmbShift.symmetric_shifting and EmbShift.exterior_shifting are the inclusion of Kalai and
+      Sarkaria stated as Conjecture 8.1 of that paper, in characteristic zero. It is also Conjecture
+      27 of Kalai, Algebraic shifting (2002), and Conjecture 5.1.1 of Nevo's thesis
+      (arXiv:0709.3265). The paper states it as an open problem. The proof is presented in this
+      formalization and in an unpublished, unrefereed manuscript of the maintainer. The conjectures
+      of that paper on balanced shifting are not formalized.
+    author_endorsement: not-contacted
+  - title: "From links to rings"
+    authors:
+      - "Karim Adiprasito"
+      - "Jaakko Hakavuori"
+    id: "arXiv:2612.37506v1"
+    type: paper
+    location: "https://arxiv.org/abs/2612.37506v1"
+    relationship: independently-proves
+    note: >-
+      The known part: that paper obtains the middle case 2s = D + 1 of the Lefschetz property for
+      generic parameters, and its numerical consequences. EmbShift.lefschetz covers all D/2 < s <= D
+      for parameters on the moment curve. The paper precedes this work and was consulted for
+      comparison; the Lean proof does not follow its text.
+    author_endorsement: not-contacted
+
+status:
+  scope: >-
+    The inclusion is proved for both shiftings over every field of characteristic zero and every
+    matrix with algebraically independent entries, for topological embeddings in the round sphere of
+    dimension D - 1. The Lefschetz property is proved over the field of rational functions over F_2.
+    Not formalized: embeddings in triangulated F_2-homology spheres; the version with several colours
+    and its consequences for balanced shifting; and the known fact that cyc D N is the shifting of the
+    boundary complex of a cyclic polytope.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: agent
+      models: ["Astra 6.3"]
+      framework: "Astra"
+      tool_setup: "AI-generated mathematical argument and informal note"
+    - method: agent
+      models: ["Claude Opus 5.6"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Checks of the argument and the literature; the Lean development, which uses deleted joins
+        instead of deleted products; preparation of the Challenge, Solution, and metadata files
+  notes: >-
+    The proofs, the Lean code, and this documentation were produced primarily by AI systems at
+    the request of the maintainer. No human expert has checked them.
+
+fidelity:
+  divergences: >-
+    Vertices are numbered from 0 instead of 1. The family cyc D N is given by its combinatorial
+    description, not as the shifting of a cyclic polytope. The sphere is the unit sphere of Euclidean
+    D-space; for D = 0 it is empty. A finite simplicial complex is a PreAbstractSimplicialComplex on a
+    finite type, so a point of the type need not be a vertex. The shiftings are defined as sets of
+    finite sets and contain the empty set. Generic means that the entries of the matrix are
+    algebraically independent over the rational numbers. No mathematical divergence from the informal
+    statements is known.
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "Claude (AI system)"
+  notes: >-
+    An AI system read the informal argument and compared it with the formal statements. A separate
+    program with the same definitions was run on five cyclic polytopes, where both shiftings equal
+    cyc D N, and on the complete graph on five vertices for D = 3, where the inclusion fails. No human
+    expert has reviewed the work, and it has not been peer reviewed.
+
+alignment:
+  namespace: EmbShift
+  statements:
+    - source: "Conjecture 8.1 of arXiv:1312.0209, symmetric shifting, characteristic zero"
+      lean: EmbShift.symmetric_shifting
+      module: Solution
+      status: proved
+    - source: "Conjecture 8.1 of arXiv:1312.0209, exterior shifting, characteristic zero"
+      lean: EmbShift.exterior_shifting
+      module: Solution
+      status: proved
+    - source: "Lefschetz property for the face ring of an embedded complex (manuscript)"
+      lean: EmbShift.lefschetz
+      module: Solution
+      status: proved
+
+acknowledgements: "Lean, Mathlib, and the Palomar submission template."
