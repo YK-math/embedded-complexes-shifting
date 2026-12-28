@@ -38,10 +38,16 @@ All topology that is needed is proved here from Mathlib, by an explicit subdivis
   I. Novik, *Bipartite rigidity* ([arXiv:1312.0209](https://arxiv.org/abs/1312.0209)).
 - K. Adiprasito and J. Hakavuori, *From links to rings*
   ([arXiv:2612.37506v1](https://arxiv.org/abs/2612.37506v1)), obtained the middle case of the Lefschetz
-  property (`2s = D + 1`) for generic parameters and its numerical consequences. That case is not new here.
+  property (`2s = D + 1`) for generic parameters and its numerical consequences. That case is not new here. Their proof also
+  passes from a linear form to a cycle in the deleted product and evaluates the van Kampen class on it.
 - K. Adiprasito, *Combinatorial Lefschetz theorems beyond positivity*
   ([arXiv:1812.10454](https://arxiv.org/abs/1812.10454)), treats complexes contained in triangulated spheres
   and manifolds.
+- *Algebraic shifting and embeddability across characteristics*, an unrefereed preprint made public in the
+  GitHub repository [jiaruiz077-cloud/F06-math-](https://github.com/jiaruiz077-cloud/F06-math-) on
+  26 December 2026 (UTC), some hours after this repository, claims the same inclusions under weaker
+  hypotheses, the exterior case in characteristic two, and counterexamples for exterior shifting in every
+  odd characteristic. It was not used here, and its proofs have not been checked.
 
 A limited search in December 2026 found no earlier proof of the full statement for topological embeddings.
 Priority is not claimed.

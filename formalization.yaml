@@ -22,7 +22,7 @@ project:
 
 classification:
   arxiv: [math.CO, math.AC, math.AT]
-  msc2020: [05E45, 13F55, 57Q35, 52B05]
+  msc2020: ["05E45", "13F55", "57Q35", "52B05"]
 
 sources:
   - title: "Bipartite rigidity"
@@ -39,20 +39,23 @@ sources:
       Sarkaria stated as Conjecture 8.1 of that paper, in characteristic zero. It is also Conjecture
       27 of Kalai, Algebraic shifting (2002), and Conjecture 5.1.1 of Nevo's thesis
       (arXiv:0709.3265). The paper states it as an open problem. The proof is presented in this
-      formalization and in an unpublished, unrefereed manuscript of the maintainer. The conjectures
-      of that paper on balanced shifting are not formalized.
+      formalization and in an unpublished, unrefereed manuscript of the maintainer. After this
+      repository was made public on 26 December 2026, an unrefereed preprint claiming the same
+      inclusions, and more, appeared on GitHub on the same day (UTC). It was not used here; see the
+      README. The conjectures of "Bipartite rigidity" on balanced shifting are not formalized.
     author_endorsement: not-contacted
   - title: "From links to rings"
     authors:
       - "Karim Adiprasito"
-      - "Jaakko Hakavuori"
+      - "Joel Hakavuori"
     id: "arXiv:2612.37506v1"
     type: paper
     location: "https://arxiv.org/abs/2612.37506v1"
     relationship: independently-proves
     note: >-
       The known part: that paper obtains the middle case 2s = D + 1 of the Lefschetz property for
-      generic parameters, and its numerical consequences. EmbShift.lefschetz covers all D/2 < s <= D
+      generic parameters, and its numerical consequences. Its proof also passes from a linear form
+      to a cycle in the deleted product and evaluates the van Kampen class on it. EmbShift.lefschetz covers all D/2 < s <= D
       for parameters on the moment curve. The paper precedes this work and was consulted for
       comparison; the Lean proof does not follow its text.
     author_endorsement: not-contacted
